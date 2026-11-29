@@ -167,3 +167,4 @@ export const destroy = lib.destroy;
 export const castObject = lib.castObject;
 export const wrapPointer = lib.wrapPointer;
 export const getPointer = lib.getPointer;
+export const addFunction = lib.addFunction;
