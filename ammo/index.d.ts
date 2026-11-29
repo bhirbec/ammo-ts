@@ -287,3 +287,4 @@ export declare const destroy: typeof Ammo.destroy;
 export declare const castObject: any;
 export declare const wrapPointer: any;
 export declare const getPointer: any;
+export declare const addFunction: any;

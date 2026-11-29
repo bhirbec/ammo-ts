@@ -1,6 +1,6 @@
 {
   "name": "bullet-ts",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Bullet Physics (via ammo.js WASM) with TypeScript definitions and a ready-to-use single-namespace ESM entry",
   "type": "module",
   "main": "ammo/index.js",
@@ -23,7 +23,8 @@
     "generate:ambient": "webidl-dts-gen -i ./ammo/ammo.idl -o ./ammo/ambient/ammo.d.ts -e -n Ammo",
     "generate:entry": "node scripts/gen-entry.js",
     "generate": "yarn generate:module && yarn generate:ambient && yarn generate:entry",
-    "build": "yarn download && yarn patch:wasm && yarn generate"
+    "build": "yarn download && yarn patch:wasm && yarn generate",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",

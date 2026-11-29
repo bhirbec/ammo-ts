@@ -40,7 +40,7 @@ optimizeDeps: { exclude: ['bullet-ts'] }
 ```jsonc
 // package.json
 "dependencies": {
-  "bullet-ts": "github:bhirbec/bullet-ts#v1.2.0"
+  "bullet-ts": "github:bhirbec/bullet-ts#v1.3.0"
 }
 ```
 
@@ -68,6 +68,26 @@ package itself is `bullet-ts`.)
 its own entity. (Bullet's native `setUserPointer` was tried and proved unreliable, so a dedicated
 prototype slot is used instead.) This is the one host-specific concession that keeps the package
 self-contained for its consumer.
+
+### Contact callbacks
+
+`setContactAddedCallback`, `setContactProcessedCallback` and `setContactDestroyedCallback` take a
+function pointer, which `addFunction(fn, signature)` makes from a JS function (the added callback's
+signature is `'iiiiiiii'`). A slot in the WASM function table cannot be given back, so make each
+callback once. The callback is global to the WASM instance and runs only for bodies flagged
+`CF_CUSTOM_MATERIAL_CALLBACK` (8).
+
+What it is for: Bullet 2.82 (the version ammo.js builds) collides a sphere over one triangle with its
+neighbour's shared edge too, at a normal tilted from the ground's, so a ball landing or rolling on a
+flat mesh is thrown sideways or hops; `test/internal-edges.test.js` measures it, and shows a callback
+that puts those contacts under the ball's centre giving a plane's result. Bullet's own remedy,
+`btAdjustInternalEdgeContacts`, is not in ammo.js's bindings.
+
+## Tests
+
+```bash
+npm test            # node --test: the internal-edge contact on two flat triangles, with and without a callback
+```
 
 ## Updating / refreshing the build
 
