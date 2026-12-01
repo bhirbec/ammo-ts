@@ -1,8 +1,8 @@
-# bullet-ts
+# ammo-ts
 
-A self-contained, ready-to-use package of the [Bullet Physics](https://github.com/bulletphysics/bullet3)
-engine for TypeScript — built on [ammo.js](https://github.com/kripken/ammo.js) (Bullet → WASM) —
-with full type definitions and a **single-namespace** ESM entry, used as both a runtime value and
+TypeScript bindings for [ammo.js](https://github.com/kripken/ammo.js), the WebAssembly build of the
+[Bullet Physics](https://github.com/bulletphysics/bullet3) engine: the WASM binary, full type
+definitions and a **single-namespace** ESM entry, used as both a runtime value and
 a type, like `import * as THREE from 'three'`.
 
 It ships the WASM build plus a generated ESM entry, so consumers just install it and import — no
@@ -14,10 +14,10 @@ vendoring, no hand-written wrapper, no build step on the consumer side.
 ## Usage
 
 ```ts
-import * as bullet from 'bullet-ts';   // the alias is yours to pick
+import * as Ammo from 'ammo-ts';   // the alias is yours to pick
 
-new bullet.btVector3(1, 2, 3);   // value (constructor)
-let v: bullet.btVector3;         // type
+new Ammo.btVector3(1, 2, 3);   // value (constructor)
+let v: Ammo.btVector3;         // type
 ```
 
 The WASM runtime is bootstrapped once via top-level `await` inside the package, so it is ready
@@ -32,7 +32,7 @@ from dep pre-bundling so the asset URL resolves correctly:
 
 ```ts
 // vite.config.ts
-optimizeDeps: { exclude: ['bullet-ts'] }
+optimizeDeps: { exclude: ['ammo-ts'] }
 ```
 
 ### Install (git dependency)
@@ -40,11 +40,18 @@ optimizeDeps: { exclude: ['bullet-ts'] }
 ```jsonc
 // package.json
 "dependencies": {
-  "bullet-ts": "github:bhirbec/bullet-ts#v1.3.0"
+  "ammo-ts": "github:bhirbec/ammo-ts#v1.4.0"
 }
 ```
 
-Pin a tag (not a moving branch) for reproducible installs.
+Pin a tag (not a moving branch) for reproducible installs. The package is not on npm yet.
+
+### Renamed from bullet-ts
+
+This repository was `bhirbec/bullet-ts` until v1.3.0. GitHub redirects the old URL, so
+`github:bhirbec/bullet-ts#v1.3.0` and older pins keep installing, under the `bullet-ts` name. To
+move, change the dependency to `"ammo-ts": "github:bhirbec/ammo-ts#v1.4.0"` and the imports from
+`'bullet-ts'` to `'ammo-ts'`; the API, the WASM and the runtime are the same.
 
 ## What's in `ammo/`
 
@@ -59,7 +66,7 @@ Pin a tag (not a moving branch) for reproducible installs.
 | `ambient/ammo.d.ts` | generated | ambient/global variant of the types |
 
 (The internal files keep their `ammo.*` names — they're the upstream ammo.js build artifacts; the
-package itself is `bullet-ts`.)
+package itself is `ammo-ts`.)
 
 ### Engine glue baked in
 
