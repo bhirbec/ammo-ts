@@ -1,7 +1,7 @@
 {
-  "name": "bullet-ts",
-  "version": "1.3.0",
-  "description": "Bullet Physics (via ammo.js WASM) with TypeScript definitions and a ready-to-use single-namespace ESM entry",
+  "name": "ammo-ts",
+  "version": "1.4.0",
+  "description": "TypeScript bindings for Ammo.js, the WASM build of Bullet Physics, with a ready-to-use single-namespace ESM entry",
   "type": "module",
   "main": "ammo/index.js",
   "module": "ammo/index.js",
@@ -28,9 +28,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/bhirbec/bullet-ts.git"
+    "url": "https://github.com/bhirbec/ammo-ts.git"
   },
-  "homepage": "https://github.com/bhirbec/bullet-ts",
+  "homepage": "https://github.com/bhirbec/ammo-ts",
+  "keywords": [
+    "ammo.js",
+    "bullet",
+    "physics",
+    "wasm",
+    "typescript"
+  ],
   "files": [
     "ammo",
     "Readme.md",
